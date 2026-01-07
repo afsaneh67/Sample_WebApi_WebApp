@@ -1,0 +1,167 @@
+﻿@model WebApp.Cloths.Models.ClothsModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>ClothsModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post" >
+
+        @*     enctype="multipart/form-data" *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="id" class="control-label"></label>
+                <input asp-for="id" class="form-control" />
+                <span asp-validation-for="id" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="id_group" class="control-label"></label>
+                <select asp-for="id_group" class="form-control" asp-items="ViewBag.GroupId" ></select>
+                <span asp-validation-for="id_group" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Code" class="control-label"></label>
+                <input asp-for="Code" class="form-control" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Number" class="control-label"></label>
+                <input asp-for="Number" class="form-control" />
+                <span asp-validation-for="Number" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="price" class="control-label"></label>
+                <input asp-for="price" class="form-control" />
+                <span asp-validation-for="price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Pricetak" class="control-label"></label>
+                <input asp-for="Pricetak" class="form-control" />
+                <span asp-validation-for="Pricetak" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="jen" class="control-label"></label>
+                <input asp-for="jen" class="form-control" />
+                <span asp-validation-for="jen" class="text-danger"></span>
+            </div>
+
+
+
+
+
+            <div class="form-group">
+                <label asp-for="Tozih" class="control-label"></label>
+                <input asp-for="Tozih" class="form-control" type="text" />
+                <span asp-validation-for="Tozih" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.Tozih, new { @class = "label", style = "padding-right: 20px; color:Black" })
+                <div class="col-md-10">
+                    @Html.TextAreaFor(Model => Model.Tozih, new { @class = "text form-control1" })
+                    @Html.ValidationMessageFor(Model => Model.Tozih, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="darsathafif" class="control-label"></label>
+                <input asp-for="darsathafif" class="form-control" type="text" />
+
+          @*       type="file" *@
+                <span asp-validation-for="darsathafif" class="text-danger"></span>
+                <br />
+                @* <img src="~/img/driver/@Model.ImgName" alt="تصویری پیدا نشد" width="100" height="100" class="img-responsive" style="margin: auto" /> *@
+            </div>
+
+
+@*             <div class="form-group">
+                <label class="control-label">تصویر</label>
+                <input name="picture" type="file" accept=".jpg" class="form-control" />
+                <span asp-validation-for="darsathafif" class="text-danger"></span>
+            </div> *@
+
+@*             <input type="hidden" asp-for="Image" />
+            <input type="hidden" asp-for="VilaId" />
+
+            <td>
+                            @{
+                                var image = Convert.ToBase64String(item.Image);
+                                var src = string.Format("data:image/jpg;base64,{0}", image);
+                            }
+                            <img class="img-thumbnail" style="width:120px" src="@src" />
+                         </td> *@
+           @*  <div class="form-group">
+                <label asp-for="darsathafif" class="control-label"></label>
+                <input asp-for="darsathafif" class="form-control" />
+                <span asp-validation-for="darsathafif" class="text-danger"></span>
+            </div> *@
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+	</div>
+	<a asp-action="Index">Back to List</a>
+</div>
+
+<script src="~/js/sweet.js"></script>
+
+@if (ViewBag.IsSuccess)
+{
+	<script>
+				swal("انجام شد", "تغییرات با موفقیت انجام شد", "success", {
+</div>
+
+<div>
+            button: "متوجه شدم",
+        });
+    </script>
+}
+
+
+@if (ViewBag.IsError)
+{
+    <script>
+        swal("اخطار", "لطفا یک تصویر با پسوند jpg انتخاب نمایید", "warning", {
+            button: "متوجه شدم",
+        });
+    </script>
+}
+
+
+@* 
+@section scripts {
+
+    <script src="@Url.Content("~/Scripts/PersianDateTimePicker/jquery-ui-datetimepicker.min.js")"></script>
+    <script src="~/Scripts/AjaxForm/jquery.form.min.js"></script>
+    <script src="@Url.Content("~/Scripts/TagsInput/bootstrap-tagsinput.min.js")"></script>
+    @Html.CKEditorHeaderScripts()
+    <script>
+        $(function () {
+            $("#Tozih").ckeditor();
+            $("#Keywords").keypress(function (event) {
+                if (event.keyCode == 13) {
+                    event.preventDefault();
+                }
+            }).tagsinput();
+            $("#Keywordse").keypress(function (event) {
+                if (event.keyCode == 13) {
+                    event.preventDefault();
+                }
+            }).tagsinput();
+        });
+        $("#myUploadForm").ajaxForm();
+    </script>
+}
+ *@

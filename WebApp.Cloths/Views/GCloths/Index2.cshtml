@@ -1,0 +1,71 @@
+﻿@model WebApp.Cloths.Models.GroupPaging
+
+
+
+    <div class="site-section" id="products-section">
+        <div class="container">
+            <div class="row mb-5 justify-content-center">
+                <div class="col-md-6 text-center">
+                  
+                </div>
+            </div>
+             <div class="row">
+                    <form>
+                        <input type="hidden" class="form-control" name="pageId" value="@Model.PageId"/>
+                    <div class="col-12 col-md-10">
+                         <input type="text" class="form-control" name="filter" value="@Model.Filter"/>
+                    </div>
+                    <div class="col-12 col-md-2">
+                         <input type="submit" class="btn btn-outline-info"  value="جست و جو"/>
+                    </div>
+                    </form>
+                </div>
+            <div class="row">
+
+            @if(Model != null)
+            {
+
+
+                @if (Model.gCloths.Any())
+                {
+                    foreach(var item in Model.gCloths)
+                    {
+                        <div class="col-lg-4 col-md-6 mb-5">
+                    <div class="product-item">
+                       
+                        <div class="px-4">
+                            <h3><a href="#">@item.Title </a></h3>
+                           
+                        </div>
+                    </div>
+                </div>
+                    }
+
+                    
+                }
+            }
+            
+
+
+            </div>
+            
+        @if (Model.PageCount > 1)
+        {
+            <div class="row d-flex">
+                        @for (var i = Model.StartPage; i <= Model.EndPage; i++)
+                        {
+                            if(i == Model.PageId)
+                            {
+                                 <a class="btn btn-primary">@i</a>
+                            }
+                            else
+                            {
+                                 <a href="/GCloths/Index2?filter=@Model.Filter&pageid=@i" class="btn btn-outline-primary">@i</a>
+                            }
+                        }
+                       
+                     </div>
+        }
+
+        </div>
+    </div>

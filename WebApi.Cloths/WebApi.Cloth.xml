@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WebApi.Cloths</name>
+    </assembly>
+    <members>
+        <member name="M:WebApi.Cloths.Controllers.AdminController.Search(System.Int32,System.String,System.Int32)">
+            <summary>
+            جست وجوی ویلا
+            </summary>
+            <param name="pageId">صفحه چندم ؟</param>
+            <param name="filter">متن جست وجو</param>
+            <param name="take">تعداد نمایش</param>
+            <returns></returns>
+        </member>
+        <member name="M:WebApi.Cloths.Controllers.CustomerController.Findmob(System.String)">
+            <summary>
+            
+            ایا شماره موبایل دارد یا نه
+            </summary>
+            <param name="mob"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WebApi.Cloths.Controllers.CustomerController.Login(WebApi.Cloths.Dtos.LoginModel)">
+            <summary>
+            ورود کاربر
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:WebApi.Cloths.Migrations.initial">
+            <inheritdoc />
+        </member>
+        <member name="M:WebApi.Cloths.Migrations.initial.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:WebApi.Cloths.Migrations.initial.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:WebApi.Cloths.Migrations.initial.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

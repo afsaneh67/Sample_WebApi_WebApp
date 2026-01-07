@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+
+</head>
+<body>
+
+    @* <div>login_user: @User.Claims.ElementAt(0).Value</div> *@
+
+            <div class="content">
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </div>
+
+   
+    @RenderSection("mySection", false)
+
+
+
+</body>
+
+
+</html>
